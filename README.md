@@ -2,26 +2,22 @@
 
 *Freedom through reciprocity.*
 
-FCBSD is an independent project to build a NetBSD-derived desktop system for amd64. The first goal is a reproducible installation that boots into Window Maker, connects to Wi-Fi after a reboot, and includes the tools to rebuild the system.
+FCBSD is a workstation operating system for amd64 computers. Our first hardware target is the **ThinkPad X200 running Libreboot**. Development and testing currently take place in virtual machines. Physical installation on the X200 remains unverified.
 
-**Status — baseline development.** The [build and test guide](baseline/README.md) tracks the unmodified NetBSD 11.1/amd64 baseline. The [live VM installer](installer/README.md) creates a console system with `install` or `install --custom`. It stages the [white emblem wallpaper](desktop/fcbsd.png) for Window Maker. Desktop packages and physical installation are still pending.
+## Getting started
 
-## FCBSD boot
+Follow the [VM installation guide](installer/README.md) to build a fresh test disk. The [GRUB menu](grub/README.md) offers normal startup, single-user recovery and verbose hardware diagnostics. Boot messages stay visible.
 
-The VM uses the standard NetBSD BIOS loader. Boot messages, the installer and login appear in the terminal that starts QEMU.
+At the live prompt, type `install` for the disk label and hostname `fcbsd` and the account `freecomputation`. Use `install --custom` to choose your own names. The VM creates a console system and stages the [default wallpaper](desktop/fcbsd.png) and Window Maker preferences. The graphical desktop is still in development.
 
-## First milestone
+## Development
 
-1. Pin a NetBSD source revision and document how to build and boot an unmodified baseline in a VM.
-2. Keep FCBSD changes separate from the baseline so each change can be reviewed, tested, and reapplied after upstream updates.
-3. Package the desktop and development tools with pkgsrc. Test a fresh installation and a reboot.
-4. Test networking on physical hardware and publish the adapter model, firmware version, test procedure, results, and known limits.
+We maintain a separate [reference build](baseline/README.md) to compare changes against the upstream system. The next steps are to test the X200 display, keyboard, storage and networking, then package the desktop and development tools.
 
-## Related experiments
+The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish FCBSD support.
 
-- [netbsd-cs](https://github.com/freecomputation/netbsd-cs) explores a Window Maker desktop on NetBSD.
-- [mt7921u](https://github.com/freecomputation/mt7921u) is an experimental USB Wi-Fi driver tested with the NETGEAR A8000 on NetBSD. Those results apply to the standalone driver. FCBSD integration is pending.
+[Linux Communicator (lc)](lc/README.md) is a planned application bridge. It would let FCBSD request a program from a Linux guest and receive its output and exit status. The first test will use a command-line application. This feature is not available in the installer.
 
 ## Licensing
 
-Original FCBSD code uses [GNU AGPLv3 only](LICENSE). NetBSD and third-party components retain their own licenses and notices. See the [licensing policy](LICENSING.md) for how to handle new files, patches, and imports.
+Original FCBSD code uses [GNU AGPLv3 only](LICENSE). All imported components retain their own licenses and notices. See the [licensing policy](LICENSING.md) for attribution and redistribution requirements.

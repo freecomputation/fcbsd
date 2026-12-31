@@ -1,10 +1,10 @@
 # FCBSD live VM installer
 
-This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the standard NetBSD BIOS loader. It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
+This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the [FCBSD GRUB menu](../grub/README.md). It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
 
 ## Build and launch
 
-Follow the [baseline guide](../baseline/README.md) through the host tools build. Use an x86-64 Linux host with Python 3 and QEMU with SeaBIOS. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
+Follow the [baseline guide](../baseline/README.md) through the host tools build. Use an x86-64 Linux host with Python 3, QEMU with SeaBIOS, grub-mkimage, grub-script-check, GRUB i386-pc modules and xorriso. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
 
 ```sh
 sh baseline/image.sh "$work" pristine control
@@ -23,10 +23,11 @@ At the live prompt type a single command.
 
 Custom names start with a lowercase letter, use lowercase ASCII letters, digits or interior hyphens and have a maximum length of 15 characters. Enter accepts a default. The live script provisions the running copy, creates a wheel user, sets independent random passwords for that user and root, and removes the setup hook. Record the passwords shown on the private console. Avoid recording that session. Change passwords after login. On a failed install, discard the incomplete copy and retry with a new filename.
 
-After a successful shutdown, boot the installed copy directly.
+After a successful shutdown, boot the installed disk with the same GRUB test CD. The small CD stands in for the firmware payload.
 
 ```sh
-qemu-system-x86_64 -machine pc,vmport=off -m 1024 -nic none -display none -serial stdio \
+qemu-system-x86_64 -machine pc,vmport=off -cpu core2duo -boot d -cdrom "$work/live/vm-grub/grub.iso" \
+  -m 1024 -nic none -display none -serial stdio \
   -monitor none -drive file="$work/my-fcbsd.img",format=raw,if=ide \
   -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0
 ```

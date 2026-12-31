@@ -10,7 +10,18 @@ mkdir -m 700 "$3"
 cd "$3"
 cp -R "$base/root" .
 cp "$base/spec" spec
+mkdir root/grub
+cp "$repo/grub/boot.cfg" root/boot.cfg
+sh "$repo/grub/build.sh" vm-grub
+cp "$repo/grub/grub.cfg" root/grub/
+echo "./grub type=dir uname=root gname=wheel mode=0755" >>spec
+echo "./grub/grub.cfg type=file uname=root gname=wheel mode=0644" >>spec
 sed 's/^label:.*/label: fcbsd/' "$base/label" >label
+# Keep kernel diagnostics and upstream notices intact.
+sed 's|%s/%m|FCBSD/%m|' root/etc/gettytab >gettytab
+cat gettytab >root/etc/gettytab
+printf 'Welcome to FCBSD.\n' >root/etc/motd
+printf '\nupdate_motd=NO\nhostname=fcbsd\n' >>root/etc/rc.conf
 cp root/etc/rc.local root/etc/rc.before-live
 echo 'sh /etc/fcbsd-live.sh </dev/console >/dev/console 2>&1' >>root/etc/rc.local
 cp "$repo/installer/live.sh" root/etc/fcbsd-live.sh
@@ -26,4 +37,4 @@ truncate -s 769M live.img
 nbdisklabel -m -R -F live.img label
 x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -i live.img
 x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -a -u -0 -s 169/63 live.img
-nbinstallboot -m amd64 -f -o console=com0,speed=115200 live.img root/usr/mdec/bootxx_ffsv1
+nbinstallboot -m amd64 -f -o console=pc live.img root/usr/mdec/bootxx_ffsv1
