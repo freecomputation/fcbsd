@@ -12,7 +12,7 @@ At the live prompt, type `install` for the disk label and hostname `fcbsd` and t
 
 ## Development
 
-We maintain a separate [reference build](baseline/README.md) to compare changes against the upstream system. The next steps are to test the X200 display, keyboard, storage and networking, then package the desktop and development tools.
+We maintain a separate [reference build](baseline/README.md) to compare changes against the upstream system. The NetBSD 11.1 amd64 kernel built from source matched the release kernel’s [test totals](baseline/results/README.md) across 153 cases and booted with 1, 2 and 4 virtual CPUs. The next steps are to test the X200 display, keyboard, storage and networking, then package the desktop and development tools.
 
 The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish FCBSD support.
 

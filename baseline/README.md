@@ -4,7 +4,7 @@ The control uses the official GENERIC kernel. The candidate uses GENERIC built f
 
 ## Build on Linux
 
-Use an unprivileged account and a new work directory on a case-sensitive filesystem. Allow at least 18 GiB free and avoid spaces in paths. The host needs a C and C++ toolchain, GNU make, curl, GNU tar, gzip, xz, coreutils and a POSIX shell. VM tests also need QEMU x86 system emulation with SeaBIOS and user networking. Run from the repository root.
+Use an unprivileged account and a new work directory on a case-sensitive filesystem. Allow at least 18 GiB free and avoid spaces in paths. The host needs a C and C++ toolchain, GNU make, binutils, curl, GNU tar, gzip, xz, coreutils and a POSIX shell. VM tests also need QEMU x86 system emulation with SeaBIOS and user networking. Run from the repository root.
 
 ```sh
 work="$HOME/fcbsd-11.1"
@@ -19,7 +19,7 @@ The pin is the [11.1 release source](https://cdn.netbsd.org/pub/NetBSD/NetBSD-11
 
 ## Validation status
 
-The eight input archives matched their SHA-512 digests. The [control results](results/README.md) include serial transcripts and the checks performed.
+The eight input archives matched their SHA-512 digests. The [validation results](results/README.md) include serial transcripts and the checks performed.
 
 ## Run the VM checks
 
@@ -30,8 +30,12 @@ set -e
 for kind in control source; do
     sh baseline/image.sh "$work" "$kind" "$kind"
     sh baseline/run.sh "$work/$kind" 1 WRITE
+    sh baseline/regress.sh "$work/$kind"
     sh baseline/run.sh "$work/$kind" 2 PERSIST
 done
+sh baseline/run.sh "$work/source" 4 PERSIST
+sh baseline/compare.sh "$work/control" "$work/control/root/netbsd" \
+    "$work/source" "$work/kernels/GENERIC/netbsd"
 ```
 
 The builder creates a raw, BIOS-bootable FFS disk using the NetBSD host tools. The first boot runs tests and writes a file with a saved digest. A new QEMU process boots the same disk, checks the digest, and shuts down. The host checks the serial transcript, including CPU count, the on-disk kernel digest, the expected phase, and ACPI poweroff.

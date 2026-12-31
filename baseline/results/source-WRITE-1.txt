@@ -1,0 +1,212 @@
+[   1.0000000] NetBSD 11.1 (GENERIC) #0: Thu Dec 31 10:03:21 CST 2026
+[   1.0000000] 	<builder>:<work>/kernels/GENERIC
+[   1.0000000] total memory = 1023 MB
+[   1.0000000] avail memory = 962 MB
+[   1.0000040] mainbus0 (root)
+[   1.0000040] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[   1.0000040] ACPI: RSDT 0x000000003FFE233B 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: FACP 0x000000003FFE21EF 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: DSDT 0x000000003FFE0040 0021AF (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: FACS 0x000000003FFE0000 000040
+[   1.0000040] ACPI: APIC 0x000000003FFE2263 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: HPET 0x000000003FFE22DB 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: WAET 0x000000003FFE2313 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[   1.0000040] ioapic0 at mainbus0 apid 0
+[   1.0000040] cpu0 at mainbus0 apid 0
+[   1.0000040] cpu0: QEMU Virtual CPU version 2.5+, id 0x60fb1
+[   1.0000040] cpu0: node 0, package 0, core 0, smt 0
+[   1.0000040] acpi0 at mainbus0: Intel ACPICA 20241212
+[   1.0000040] acpi0: fixed power button present
+[   1.0547056] hpet0 at acpi0: high precision event timer (mem 0xfed00000-0xfed00400)
+[   1.0585855] qemufwcfg0 at acpi0 (FWCF, QEMU0002): io 0x510-0x51b
+[   1.0585855] pckbc1 at acpi0 (KBD, PNP0303) (kbd port): io 0x60,0x64 irq 1
+[   1.0585855] pckbc2 at acpi0 (MOU, PNP0F13) (aux port): irq 12
+[   1.0585855] fdc0 at acpi0 (FDC0, PNP0700): io 0x3f2-0x3f5,0x3f7 irq 6 drq 2
+[   1.0585855] lpt0 at acpi0 (LPT1, PNP0400-1): io 0x378-0x37f irq 7
+[   1.0585855] com0 at acpi0 (COM1, PNP0501-1): io 0x3f8-0x3ff irq 4
+[   1.0585855] com0: ns16550a, 16-byte FIFO
+[   1.0585855] com0: console
+[   1.0585855] ACPI: Enabled 2 GPEs in block 00 to 0F
+[   1.0585855] pckbd0 at pckbc1 (kbd slot)
+[   1.0585855] pckbc1: using irq 1 for kbd slot
+[   1.0585855] wskbd0 at pckbd0 mux 1
+[   1.0585855] pms0 at pckbc1 (aux slot)
+[   1.0585855] pckbc1: using irq 12 for aux slot
+[   1.0585855] wsmouse0 at pms0 mux 0
+[   1.0585855] pci0 at mainbus0 bus 0: configuration mode 1
+[   1.0585855] pchb0 at pci0 dev 0 function 0: Intel 82441FX (PMC) PCI and Memory Controller (rev. 0x02)
+[   1.0585855] pcib0 at pci0 dev 1 function 0: Intel 82371SB (PIIX3) PCI-ISA Bridge (rev. 0x00)
+[   1.0585855] piixide0 at pci0 dev 1 function 1: Intel 82371SB IDE Interface (PIIX3) (rev. 0x00)
+[   1.0585855] piixide0: primary channel interrupting at ioapic0 pin 14
+[   1.0585855] atabus0 at piixide0 channel 0
+[   1.0585855] piixide0: secondary channel interrupting at ioapic0 pin 15
+[   1.0585855] atabus1 at piixide0 channel 1
+[   1.0585855] piixpm0 at pci0 dev 1 function 3: Intel 82371AB (PIIX4) Power Management Controller (rev. 0x03)
+[   1.0585855] piixpm0: 24-bit timer
+[   1.0585855] piixpm0: interrupting at ioapic0 pin 9
+[   1.0585855] iic0 at piixpm0 port 0: I2C bus
+[   1.0585855] vga0 at pci0 dev 2 function 0: vendor 1234 product 1111 (rev. 0x02)
+[   1.0585855] wsdisplay0 at vga0 kbdmux 1
+[   1.0585855] drm at vga0 not configured
+[   1.0585855] virtio0 at pci0 dev 3 function 0
+[   1.0585855] virtio0: entropy device (id 4, rev. 0x00)
+[   1.0585855] viornd0 at virtio0: features: 0x10000000<INDIRECT_DESC>
+[   1.0585855] virtio0: interrupting at ioapic0 pin 11
+[   1.0585855] wm0 at pci0 dev 4 function 0: Intel i82540EM 1000BASE-T Ethernet (rev. 0x03)
+[   1.0585855] wm0: interrupting at ioapic0 pin 11
+[   1.0585855] wm0: Ethernet address 52:54:00:12:34:56
+[   1.0585855] makphy0 at wm0 phy 1: Marvell 88E1011 Gigabit PHY, rev. 0
+[   1.0585855] makphy0: 10baseT, 10baseT-FDX, 100baseTX, 100baseTX-FDX, 1000baseT, 1000baseT-FDX, auto
+[   1.0585855] isa0 at pcib0
+[   1.0585855] attimer0 at isa0 port 0x40-0x43
+[   1.0585855] pcppi0 at isa0 port 0x61
+[   1.0585855] spkr0 at pcppi0: PC Speaker
+[   1.0585855] wsbell at spkr0 not configured
+[   1.0585855] midi0 at pcppi0: PC speaker
+[   1.0585855] sysbeep0 at pcppi0
+[   1.0585855] attimer0: attached to pcppi0
+[   1.0585855] acpicpu0 at cpu0: ACPI CPU
+[   1.0585855] entropy: ready
+[   1.1946535] fd0 at fdc0 drive 0: 1.44MB, 80 cyl, 2 head, 18 sec
+[   4.2983949] wd0 at atabus0 drive 0
+[   4.2983949] wd0: <QEMU HARDDISK>
+[   4.2983949] wd0: 769 MB, 4605 cyl, 9 head, 38 sec, 512 bytes/sect x 1574912 sectors
+[   4.3365901] atapibus0 at atabus1: 2 targets
+[   4.3467656] cd0 at atapibus0 drive 0: <QEMU DVD-ROM, QM00003, 2.5+> cdrom removable
+[   4.3683160] swwdog0: software watchdog initialized
+[   4.3866922] boot device: wd0
+[   4.3866922] root on wd0a dumps on wd0b
+[   4.3966855] root file system type: ffs
+[   4.3966855] kern.module.path=/stand/amd64/11.1/modules
+Thu Dec 31 16:07:01 UTC 2026
+Starting root file system check:
+/dev/rwd0a: file system is clean; not checking
+Setting sysctl variables:
+ddb.onpanic: 1 -> 0
+Starting file system checks:
+random_seed: /var/db/entropy-file: Not present; creating
+Saved entropy to /var/db/entropy-file.
+Waiting for entropy...done
+Setting tty flags.
+Starting network.
+Hostname: baseline.test
+IPv6 mode: host
+Configuring network interfaces:.
+Adding interface aliases:.
+Waiting for duplicate address detection to finish...
+Building databases: dev, utmp, utmpx, services.
+Starting syslogd.
+Mounting all file systems...
+Clearing temporary files.
+Checking quotas: done.
+Starting virecover.
+Starting local daemons:.
+Updating motd.
+Starting powerd.
+Starting cron.
+Thu Dec 31 16:07:09 UTC 2026
+
+NetBSD/amd64 (baseline.test) (constty)
+
+login: root
+Dec 31 16:07:10 baseline login: ROOT LOGIN (root) on tty constty
+Copyright (c) 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003,
+    2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013,
+    2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+    2024, 2025, 2026
+    The NetBSD Foundation, Inc.  All rights reserved.
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+    The Regents of the University of California.  All rights reserved.
+
+NetBSD 11.1 (GENERIC) #0: Thu Dec 31 10:03:21 CST 2026
+
+Welcome to NetBSD!
+
+We recommend that you create a non-root account and use su(1) for root access.
+baseline# sh /etc/guest.sh
+BASELINE START
+NetBSD baseline.test 11.1 NetBSD 11.1 (GENERIC) #0: Thu Dec 31 10:03:21 CST 2026  <builder>:<work>/kernels/GENERIC amd64
+BASELINE CPU 1
+BASELINE KERNEL 8f5dc452eaa379afe66ac1cbe52ffe6dc48f83357cb7548914c25fdf9c0818ac
+/dev/wd0a on / type ffs (local)
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: icmp_seq=0 ttl=255 time=20.734890 ms
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=255 time=20.336090 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=255 time=1.260590 ms
+
+----127.0.0.1 PING Statistics----
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 1.260590/14.110523/20.734890/11.130155 ms
+dhcpcd-10.2.3 starting
+wm0: waiting for carrier
+wm0: carrier acquired
+DUID 00:01:00:01:32:c9:3a:37:52:54:00:12:34:56
+wm0: IAID 00:12:34:56
+wm0: carrier lost - roaming
+wm0: carrier acquired
+wm0: IAID 00:12:34:56
+wm0: soliciting a DHCP lease
+wm0: offered 10.0.2.15 from 10.0.2.2
+wm0: leased 10.0.2.15 for 86400 seconds
+	inet 10.0.2.15/24 broadcast 10.0.2.255 flags 0
+  interface: wm0
+BASELINE DHCP
+BASELINE TCP
+64+0 records in
+64+0 records out
+4194304 bytes transferred in 0.466 secs (9000652 bytes/sec)
+BASELINE WRITE
+BASELINE ATF bin cat cp dd expr
+    string_length: [0.455117s] Passed.
+[6.758526s]
+
+Summary for 4 test programs:
+    29 passed test cases.
+    0 failed test cases.
+    0 expected failed test cases.
+    0 skipped test cases.
+BASELINE ATF lib/libc/sys t_fork t_pipe t_pipe2 t_poll t_select t_socketpair t_dup t_mmap
+    t_poll:pollclosed_ptyhost_immediate_readnone: PR kern/59056: poll POLLHUP bugs: 1 checks failed as expected; see output for more details
+    t_poll:pollclosed_ptyhost_immediate_readsome: PR kern/59056: poll POLLHUP bugs: 3 checks failed as expected; see output for more details
+
+Summary for 8 test programs:
+    92 passed test cases.
+    0 failed test cases.
+    20 expected failed test cases.
+    1 skipped test cases.
+BASELINE ATF lib/libpthread t_barrier t_join t_equal t_once
+    oncefork: [0.333910s] Skipped: pthread_once takes thousands of fork trials on a multicore system to detect a race; set pthread_once_forktrials to the number of trials to enable this test
+[1.608964s]
+
+Summary for 4 test programs:
+    6 passed test cases.
+    0 failed test cases.
+    0 expected failed test cases.
+    1 skipped test cases.
+BASELINE ATF kernel t_fcntl t_fdpass t_filedesc
+    getfilerace: [18.431898s] Passed.
+[18.449345s]
+
+Summary for 3 test programs:
+    4 passed test cases.
+    0 failed test cases.
+    0 expected failed test cases.
+    0 skipped test cases.
+BASELINE ATF PASS
+BASELINE PASS
+Dec 31 16:11:31 baseline poweroff: powered off by root
+Dec 31 16:11:31 baseline syslogd[694]: Exiting on signal 15
+[ 281.9820698] syncing disks... done
+[ 283.0535226] cd0: detached
+[ 283.0535226] sysbeep0: detached
+[ 283.0535226] midi0: detached
+[ 283.0637522] atapibus0: detached
+[ 283.0637522] iic0: detached
+[ 283.0637522] atabus1: detached
+[ 283.0730744] makphy0: detached
+[ 283.2085531] wm0: detached
+[ 283.2085531] pchb0: detached
+[ 283.3131758] wd0: detached
+[ 283.3131758] atabus0: detached
+[ 283.3233594] acpi0: entering state S5

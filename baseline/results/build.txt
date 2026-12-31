@@ -1,0 +1,25 @@
+===> Summary of results:
+	 build.sh command:    build.sh -U -O <work>/obj -T <work>/tools -m amd64 -j8 tools kernel=GENERIC
+	 build.sh started:    Thu Dec 31 08:39:56 CST 2026
+	 NetBSD version:      11.1
+	 MACHINE:             amd64
+	 MACHINE_ARCH:        x86_64
+	 Build platform:      Linux 6.18.64 x86_64
+	 HOST_SH:             /usr/bin/sh
+	 No $TOOLDIR/bin/nbmake, needs building.
+	 Bootstrapping nbmake
+	 share/mk MAKECONF:   /etc/mk.conf
+	 MAKECONF file:       /etc/mk.conf (File not found)
+	 TOOLDIR path:        <work>/tools
+	 DESTDIR path:        <work>/obj/destdir.amd64
+	 RELEASEDIR path:     <work>/obj/releasedir
+	 Created <work>/tools/bin/nbmake
+	 Updated makewrapper: <work>/tools/bin/nbmake-amd64
+	 Tools built to <work>/tools
+	 Building kernel:     GENERIC
+	 Build directory:     <work>/kernels/GENERIC
+	 Kernels built from GENERIC:
+	  <work>/kernels/GENERIC/netbsd
+	 build.sh ended:      Thu Dec 31 10:05:36 CST 2026
+===> .
+8f5dc452eaa379afe66ac1cbe52ffe6dc48f83357cb7548914c25fdf9c0818ac  kernels/GENERIC/netbsd
