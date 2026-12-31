@@ -1,5 +1,7 @@
 # fcbsd USB installer for amd64
 
+[Alpha 1 VM results](RESULTS.md) · [SHA-256 checksums](SHA256)
+
 Experimental. Keep the X200's everyday disk physically disconnected. Use a disposable blank SATA disk. Even a disk without a partition table may contain data. This installer has no recovery or dual-boot mode.
 
 ## Build on Linux
