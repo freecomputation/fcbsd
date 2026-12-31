@@ -16,7 +16,7 @@ We maintain a separate [reference build](baseline/README.md) to compare changes 
 
 The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish FCBSD support.
 
-[Linux Communicator (lc)](https://github.com/freecomputation/lc) runs four commands through a running Linux guest. You can [include the client](lc/README.md) when building the VM image.
+[Linux Communicator (lc)](https://github.com/freecomputation/lc) runs cat, echo, grep, uname and wc through a Linux guest. You can [include the client](lc/README.md) when building the VM image.
 
 ## Licensing
 
