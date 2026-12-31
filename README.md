@@ -6,6 +6,10 @@ FCBSD is an independent project to build a NetBSD-derived desktop system for amd
 
 **Status — baseline development.** The [build and test guide](baseline/README.md) tracks the unmodified NetBSD 11.1/amd64 baseline. There is no FCBSD installer or release image yet.
 
+## FCBSD boot
+
+Build the [animated BIOS splash](splash/README.md) on a separate copy of the amd64 test disk. Space skips the animation. NetBSD diagnostics remain on the serial console.
+
 ## First milestone
 
 1. Pin a NetBSD source revision and document how to build and boot an unmodified baseline in a VM.
