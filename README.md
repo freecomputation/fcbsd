@@ -1,2 +1,23 @@
-# fcbsd
-freedom through reciprocity
+# FCBSD · Free Computation BSD
+
+*Freedom through reciprocity.*
+
+FCBSD is an independent project to build a NetBSD-derived desktop system for amd64. The first goal is a reproducible installation that boots into Window Maker, connects to Wi-Fi after a reboot, and includes the tools to rebuild the system.
+
+**Status — planning.** This repository contains project documentation and licensing terms. There is no FCBSD installer, kernel, or release image yet.
+
+## First milestone
+
+1. Pin a NetBSD source revision and document how to build and boot an unmodified baseline in a VM.
+2. Keep FCBSD changes separate from the baseline so each change can be reviewed, tested, and reapplied after upstream updates.
+3. Package the desktop and development tools with pkgsrc. Test a fresh installation and a reboot.
+4. Test networking on physical hardware and publish the adapter model, firmware version, test procedure, results, and known limits.
+
+## Related experiments
+
+- [netbsd-cs](https://github.com/freecomputation/netbsd-cs) explores a Window Maker desktop on NetBSD.
+- [mt7921u](https://github.com/freecomputation/mt7921u) is an experimental USB Wi-Fi driver tested with the NETGEAR A8000 on NetBSD. Those results apply to the standalone driver. FCBSD integration is pending.
+
+## Licensing
+
+Original FCBSD code uses [GNU AGPLv3 only](LICENSE). NetBSD and third-party components retain their own licenses and notices. See the [licensing policy](LICENSING.md) for how to handle new files, patches, and imports.
