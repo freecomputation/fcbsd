@@ -12,6 +12,8 @@ sh installer/build.sh "$work" "$work/pristine" "$work/live"
 sh installer/run.sh "$work/live/live.img" "$work/my-fcbsd.img"
 ```
 
+To include the optional [Linux Communicator client](../lc/README.md), set `FCBSD_LC_DIR` to the path of a local lc checkout for the build command. The default image omits the client.
+
 The launcher creates a private copy before starting QEMU. It refuses existing targets. Boot messages, the installer and login appear in the terminal that started QEMU. The default is a serial console with no graphical window.
 
 At the live prompt type a single command.

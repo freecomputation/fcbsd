@@ -1,24 +1,29 @@
 # lc — Linux Communicator
 
-Project repository — [freecomputation/lc](https://github.com/freecomputation/lc)
+[Linux Communicator](https://github.com/freecomputation/lc) runs cat, echo, uname and wc from a BSD terminal through an already running Linux guest.
 
-**Status** — proposed interface. The current installer does not include lc or a Linux guest.
+## Include the client
 
-Linux Communicator (lc) is a command-line bridge for running Linux applications from BSD systems. The BSD host manages the terminal and shell pipelines. A Linux guest runs the application with its own kernel and libraries.
-
-## Proposed first command
+Follow the [installer guide](../installer/README.md). With a local checkout of [lc](https://github.com/freecomputation/lc) in ~/src/lc, use this command in place of the normal build step.
 
 ```sh
+FCBSD_LC_DIR="$HOME/src/lc" sh installer/build.sh "$work" "$work/pristine" "$work/live"
+```
+
+The build copies the client to /usr/local/bin/lc and its license to /usr/share/fcbsd/lc/LICENSE. The build directory contains lc.sha256. No Linux guest, SSH keys or network configuration are added. The installer remains offline.
+
+## Test on an isolated link
+
+After installation, connect only the two test VMs using a private virtual network. Follow the [guest and SSH configuration instructions](https://github.com/freecomputation/lc#set-up-a-private-test-guest) in the lc repository. As an ordinary user, run
+
+```sh
+lc list
+lc run uname -s
 printf 'one\ntwo\n' | lc run wc -l
 ```
 
-The guest should count two lines, return the result over standard output and exit successfully. The host should receive the program's exit status. Use a second test with a Linux-only executable to verify where the command ran.
+Expect the command list, Linux and 2. To check the full connection, run `sh tests/smoke.sh` from the lc checkout on the BSD machine.
 
-## First implementation
+We tested [the first client](https://github.com/freecomputation/lc/commit/18a745a0666eccd3cffd77bafbf448679ff97760) as freecomputation on an installed FCBSD VM. A second QEMU VM ran the Linux helper under a dedicated unprivileged account. The VMs shared a private socket connection. The test checked Linux identity, line counting, a 1 MiB binary round trip, literal arguments, diagnostics and exit status. The client was copied into the test VM separately. The optional installer build was checked by comparing the staged client with its source.
 
-1. Start a small Linux guest on demand using an isolated local transport. Run the same test suite on each supported BSD host. The X200 test must measure cold start, idle memory and the cost of a command.
-2. Pass the program name and arguments separately. Map approved programs to executables in the guest. Run them as an ordinary guest user. Do not interpolate arguments into shell commands.
-3. Stream input, output and diagnostics separately. Pass through exit status and cancellation. If the guest is unavailable, report it without starting a host command of the same name.
-4. Test argument boundaries, empty input, large streams, nonzero exits, interrupted commands and guest restarts. Keep the host home directory and network private by default.
-
-Graphical windows, audio and selected file sharing are later work. The first milestone covers terminal programs only.
+Guest startup, interruption and restart tests, graphical programs and physical X200 performance measurements remain open.

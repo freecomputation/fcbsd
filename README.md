@@ -16,7 +16,7 @@ We maintain a separate [reference build](baseline/README.md) to compare changes 
 
 The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish FCBSD support.
 
-[Linux Communicator (lc)](https://github.com/freecomputation/lc) is a planned command-line bridge for running Linux applications from BSD systems through a Linux guest. The [integration notes](lc/README.md) describe the first command-line test. This feature is not available in the installer.
+[Linux Communicator (lc)](https://github.com/freecomputation/lc) runs four commands through a running Linux guest. You can [include the client](lc/README.md) when building the VM image.
 
 ## Licensing
 
