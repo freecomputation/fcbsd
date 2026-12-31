@@ -8,7 +8,7 @@ FCBSD is an independent project to build a NetBSD-derived desktop system for amd
 
 ## FCBSD boot
 
-Build the [animated BIOS splash](splash/README.md) on a separate copy of the amd64 test disk. Space skips the animation. NetBSD diagnostics remain on the serial console.
+The [animated BIOS splash](splash/README.md) tracks kernel reads in the live VM loader. It has no skip key or fixed play time. NetBSD diagnostics remain on the serial console.
 
 ## First milestone
 

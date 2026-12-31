@@ -1,29 +1,29 @@
-# FCBSD BIOS splash
+# FCBSD kernel loading screen
 
-![Approved animation preview](fcbsd-preview.gif)
+![Artwork and indicator preview](fcbsd-preview.gif)
 
-Build a variant of a **fresh, unbooted** NetBSD 11.1 amd64 [baseline](../baseline/README.md) disk. Leave the upstream control image unchanged. Use Linux, GNU binutils for x86, Python 3.10+, Pillow 10+ and QEMU with SeaBIOS and standard VGA.
+The BIOS loader draws the Freecomputation emblem and five squares while reading the NetBSD kernel. Each loader activity notification checks the BIOS clock. After three ticks, the highlight moves one position. It reverses direction at the ends. This indicates activity, not a percentage. A stalled read leaves the highlight in place. There is no splash delay, countdown or skip key. The NetBSD boot menu and serial diagnostics remain available.
 
-```sh
-python3 splash/build.py "$work/control/disk.img" "$work/fcbsd.img"
-python3 splash/test.py "$work/fcbsd.img"
-```
+## Build and check
 
-To watch the animation, run with a graphical QEMU display and keep the terminal open for the NetBSD serial console.
+Use the [live VM build](../installer/README.md) on x86-64 Linux with GCC, GNU binutils, Python 3.10+, Pillow 10+ and the baseline host tools. The installer stages the resulting loader as /boot. To build the loader alone, use a fresh output directory.
 
 ```sh
-qemu-system-x86_64 -machine pc,vmport=off -m 1024 -vga std -nic none \
-  -snapshot -serial stdio -monitor none -drive file="$work/fcbsd.img",format=raw,if=ide
+python3 splash/build.py "$work" "$work/loader-only"
 ```
 
-This test disk retains the baseline's passwordless root. Keep it offline. For a VM with a new user and local passwords, use the [installer](../installer/README.md).
+The loader binary is then at $work/loader-only/boot. To test the full live image from the installer build, run the command below in a working directory where splash.log and splash.png can be created.
 
-## Boot sequence
+```sh
+python3 splash/test.py "$work/live/live.img"
+```
 
-The builder validates the expected bootxx prefix, MBR signature, single active NetBSD partition at sector 63 and empty sectors 32–62. It refuses existing destinations. It saves the original first sector at LBA 32, places the renderer at 33 and four VGA bitplanes from 34 onward. It preserves the original disk label and the partition contents. Never apply it to physical disks, GPT or UEFI images.
+The QEMU test uses a disposable snapshot with throttled reads. It sends Space during the splash, samples VGA with QMP, checks all five positions and reverse motion, compares logo pixels, checks concurrent serial output and waits for the kernel to mount wd0a. The [installer tests](../installer/README.md) cover provisioning and login separately.
 
-The first stage relocates to 0x600, reads the reserved area via BIOS extended disk services and calls the renderer. Its first four bytes must match the saved NetBSD boot sector for bootxx's sector-zero check. The second stage uses VGA mode 12h, a 256 × 74 monochrome logo and a five-square sweep timed by BIOS ticks. A local key skips the sweep. The renderer returns to text mode and chains to the saved boot sector.
+## Implementation
 
-This is a fixed pre-loader animation of about 1.3 seconds. NetBSD startup messages remain on serial. The preview is the approved AI-assisted artwork derived from the project emblem. Pillow converts its first frame into planar logo data at build time. The BIOS draws the indicators directly.
+The builder copies the i386 stand directory from the pinned [NetBSD 11.1 baseline](../baseline/README.md) into a private build directory and extends its Makefile.boot. The upstream files keep their original notices. No external boot-sector shim is required. No replacement MBR code or hidden disk sectors are used.
 
-The test takes disposable snapshots, samples VGA through QMP, checks the logo stays fixed, checks the normal sweep and Space skip, then checks serial login, root mount and shutdown. Run it in a scratch directory for the PNG captures and logs. The live installer has a different prompt and is tested separately.
+GNU ld wraps exec_netbsd and twiddle in the BIOS loader. The renderer enters VGA mode 12h at the start of the load and restores text mode at the kernel handoff or on failure. The display covers loader reads only. Kernel initialization and userland startup continue over serial. This implementation targets the QEMU BIOS and serial configuration. UEFI, graphical boot menus and physical machines have not been tested.
+
+The preview is the approved AI-assisted artwork based on the Freecomputation emblem. Pillow extracts the logo from frame zero as four VGA planes. The BIOS draws the indicators directly. See the repository licensing policy before distributing any combined binaries.

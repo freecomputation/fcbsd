@@ -4,7 +4,7 @@ This prototype installs into a **new private VM image**. It uses the NetBSD 11.1
 
 ## Build and launch
 
-Follow the [baseline guide](../baseline/README.md) through the host tools build. Install Python 3.10+, Pillow 10+, GNU binutils and QEMU with SeaBIOS on the Linux host. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
+Follow the [baseline guide](../baseline/README.md) through the host tools build. Use an x86-64 Linux host with GCC supporting freestanding -m32 builds, Python 3.10+, Pillow 10+, GNU binutils and QEMU with SeaBIOS. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
 
 ```sh
 sh baseline/image.sh "$work" pristine control

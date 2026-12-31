@@ -1,23 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Build a new BIOS test disk from a fresh baseline image."""
+"""Build a private copy of the NetBSD 11.1 BIOS loader on x86-64 Linux."""
 import pathlib
 import shutil
 import subprocess
 import sys
-import tempfile
+
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
-
-
-def assemble(name, address):
-    with tempfile.TemporaryDirectory() as tmp:
-        obj = pathlib.Path(tmp) / "boot.o"
-        out = obj.with_suffix(".bin")
-        subprocess.run(["as", "--32", "-o", obj, HERE / (name + ".S")], check=True)
-        subprocess.run(["ld", "-m", "elf_i386", "-Ttext", address,
-                        "--oformat", "binary", "-o", out, obj], check=True)
-        return out.read_bytes()
 
 
 def planes():
@@ -29,24 +19,39 @@ def planes():
                     for bit in range(4, 8))
 
 
-def build(src, dest):
-    with open(src, "rb") as disk:
-        head = disk.read(63 * 512)
-        if (head[:4] != bytes.fromhex("eb3c904e") or len(head) != 63 * 512 or head[510:512] != b"\x55\xaa"
-                or head[446] != 128 or head[450] != 169
-                or int.from_bytes(head[454:458], "little") != 63
-                or any(head[462:510]) or any(head[32*512:])):
-            raise ValueError("expected a fresh baseline disk with free LBAs 32-62")
-        boot = assemble("boot", "0x600")
-        show = assemble("show", "0x7e00")
-        payload = head[:512] + show.ljust(512, b"\0") + planes()
-        if len(boot) > 440 or len(show) > 512 or len(payload) > 31*512:
-            raise ValueError("splash exceeds reserved space")
-        with open(dest, "xb") as image:
-            image.write(boot + head[len(boot):32*512])
-            image.write(payload.ljust(31*512, b"\0"))
-            shutil.copyfileobj(disk, image, 1024*1024)
+def build(work, out):
+    src = work / "usr/src/sys"
+    # Mirror just the path to stand. Keep object files outside the baseline.
+    out.mkdir()
+    dst = out / "sys"
+    for name in ("arch", "i386", "stand"):
+        dst.mkdir()
+        for item in src.iterdir():
+            if item.name != name:
+                (dst / item.name).symlink_to(item)
+        src, dst = src / name, dst / name
+    shutil.copytree(src, dst, symlinks=True)
+    boot = dst / "boot/biosboot"
+    for name in ("show.S", "activity.c"):
+        shutil.copyfile(HERE / name, boot / name)
+    (boot / "logo.bin").write_bytes(planes())
+    makefile = boot.parent / "Makefile.boot"
+    rules = makefile.read_text()
+    anchor = "SRCS= ${SOURCES}\n"
+    if rules.count(anchor) != 1:
+        raise ValueError("unexpected NetBSD BIOS makefile")
+    makefile.write_text(rules.replace(anchor, anchor +
+        "SRCS+= show.S activity.c\n"
+        "LDFLAGS+= -Wl,--wrap=twiddle,--wrap=exec_netbsd\n"))
+
+    # Freestanding 32-bit x86 code, no host libc or runtime startup.
+    cc = ("gcc -fno-pie -no-pie -fno-stack-protector -Ulinux -U__linux__ "
+          "-D__NetBSD__ -Wl,--build-id=none")
+    subprocess.run([work / "tools/bin/nbmake-amd64", "-j4", "CC=" + cc,
+                    "MKGCC=no", "MKLLVM=no", "HAVE_GCC=14", "USETOOLS=yes",
+                    "all"], cwd=boot, check=True)
+    shutil.copyfile(boot / "boot", out / "boot")
 
 
 if __name__ == "__main__":
-    build(*sys.argv[1:])
+    build(*(pathlib.Path(arg).resolve() for arg in sys.argv[1:]))

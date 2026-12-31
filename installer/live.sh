@@ -43,6 +43,9 @@ hash=$(printf '%s\n' "$secret" | pwhash -b 10)
 root_hash=$(printf '%s\n' "$admin" | pwhash -b 10)
 test -n "$hash" && test -n "$root_hash" || exit 1
 usermod -p "$root_hash" root
+# useradd would otherwise create the shared parent under umask 077.
+mkdir -p /home
+chmod 0755 /home
 useradd -m -G wheel -s /bin/sh -p "$hash" "$user"
 home=/home/$user
 mkdir -p "$home/GNUstep/Defaults"
@@ -50,6 +53,7 @@ cp /etc/fcbsd-wmaker "$home/GNUstep/Defaults/WindowMaker"
 printf '%s\n' 'exec /usr/pkg/bin/wmaker' >"$home/.xinitrc"
 chown -R "$user" "$home/GNUstep" "$home/.xinitrc"
 id "$user"
+su - "$user" -c 'test "$PWD" = "$HOME" && test -r GNUstep/Defaults/WindowMaker && test -r /usr/share/fcbsd/fcbsd.png'
 mv /etc/rc.before-live /etc/rc.local
 rm -f /etc/fcbsd-live.sh /etc/fcbsd-wmaker /etc/guest.sh
 sync

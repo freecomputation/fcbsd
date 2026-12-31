@@ -9,6 +9,8 @@ export PATH="$work/tools/bin:$PATH" MACHINE=amd64 MACHINE_ARCH=x86_64
 mkdir -m 700 "$3"
 cd "$3"
 cp -R "$base/root" .
+python3 "$repo/splash/build.py" "$work" loader
+cp loader/boot root/boot
 cp "$base/spec" spec
 sed 's/^label:.*/label: fcbsd/' "$base/label" >label
 cp root/etc/rc.local root/etc/rc.before-live
@@ -21,10 +23,9 @@ echo './usr/share/fcbsd type=dir uname=root gname=wheel mode=0755' >>spec
 for file in etc/rc.before-live etc/fcbsd-live.sh etc/fcbsd-wmaker usr/share/fcbsd/fcbsd.png; do
     echo "./$file type=file uname=root gname=wheel mode=0644" >>spec
 done
-nbmakefs -rx -N root/etc -t ffs -O 63b -o d=4096,f=2048,b=16384,v=1 -F spec -s 768m base.img root
-truncate -s 769M base.img
-nbdisklabel -m -R -F base.img label
-x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -i base.img
-x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -a -u -0 -s 169/63 base.img
-nbinstallboot -m amd64 -f -o console=com0,speed=115200 base.img root/usr/mdec/bootxx_ffsv1
-python3 "$repo/splash/build.py" base.img live.img
+nbmakefs -rx -N root/etc -t ffs -O 63b -o d=4096,f=2048,b=16384,v=1 -F spec -s 768m live.img root
+truncate -s 769M live.img
+nbdisklabel -m -R -F live.img label
+x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -i live.img
+x86_64--netbsd-fdisk -c root/usr/mdec/mbr -f -a -u -0 -s 169/63 live.img
+nbinstallboot -m amd64 -f -o console=com0,speed=115200 live.img root/usr/mdec/bootxx_ffsv1

@@ -1,15 +1,19 @@
-# SPDX-License-Identifier: AGPL-3.0-only
-# At 0x7e00, above the saved MBR. Standard VGA planar 640x480.
-.code16
-.global _start
-_start:
-    .word 0xfcbd
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The i386 loader links real-mode calls below the first 64 KiB. */
+.text
+.code32
+.global fc_begin, fc_pulse, fc_end
+fc_begin:
+    pushal
+    call prot_to_real
+    .code16
+    movb $0,active
     mov $0x12,%ax
     int $0x10
     mov $0x0f,%ah
     int $0x10
     cmp $0x12,%al
-    jne restore
+    jne leave
     xor %bx,%bx
 palette:
     mov %bl,%bh
@@ -31,7 +35,7 @@ gray:
     loop gray
     mov $0xa000,%ax
     mov %ax,%es
-    mov $0x8000,%si
+    mov $logo,%si
     mov $0x0102,%ax
 plane:
     mov $0x3c4,%dx
@@ -49,10 +53,35 @@ row:
     jb plane
     mov $0x0f02,%ax
     out %ax,%dx
-    mov $steps,%si
-frame:
-    lodsb
-    mov %al,%bl
+
+
+    movb $1,active
+    movb $0,position
+    jmp paint
+.code32
+fc_pulse:
+    pushal
+    call prot_to_real
+    .code16
+    cmpb $0,active
+    je leave
+    xor %ax,%ax
+    mov %ax,%es
+    mov %es:0x46c,%ax
+    sub last_tick,%ax
+    cmp $3,%ax
+    jb leave
+    incb position
+    andb $7,position
+paint:
+    xor %ax,%ax
+    mov %ax,%es
+    mov %es:0x46c,%ax
+    mov %ax,last_tick
+    mov $0xa000,%ax
+    mov %ax,%es
+    movzbw position,%si
+    mov steps(%si),%bl
     mov $(315*80+35),%di
     mov $5,%cx
 square:
@@ -74,25 +103,25 @@ pixel:
     jnz pixel
     sub $638,%di
     loop square
-    mov 0x46c,%bx
-wait_tick:
-    mov $1,%ah
-    int $0x16
-    jnz skip
-    hlt
-    mov 0x46c,%ax
-    sub %bx,%ax
-    cmp $3,%ax
-    jb wait_tick
-    cmp $end,%si
-    jb frame
-    jmp restore
-skip:
-    xor %ah,%ah
-    int $0x16
-restore:
+
+leave:
+    calll real_to_prot
+    .code32
+    popal
+    ret
+fc_end:
+    pushal
+    call prot_to_real
+    .code16
+    cmpb $0,active
+    je leave
+    movb $0,active
     mov $3,%ax
     int $0x10
-    ret
+    jmp leave
+active: .byte 0
+position: .byte 0
+last_tick: .word 0
 steps: .byte 5,4,3,2,1,2,3,4
-end:
+logo: .incbin "logo.bin"
+.section .note.GNU-stack,"",@progbits
