@@ -20,3 +20,24 @@ The pin is the [11.1 release source](https://cdn.netbsd.org/pub/NetBSD/NetBSD-11
 ## Validation status
 
 The eight input archives matched their SHA-512 digests. VM results are pending.
+
+## Run the VM checks
+
+After a successful build, run these commands from the same checkout. Each image command needs a fresh subdirectory name. Save the log files before deleting the work directory.
+
+```sh
+set -e
+for kind in control source; do
+    sh baseline/image.sh "$work" "$kind" "$kind"
+    sh baseline/run.sh "$work/$kind" 1 WRITE
+    sh baseline/run.sh "$work/$kind" 2 PERSIST
+done
+```
+
+The builder creates a raw, BIOS-bootable FFS disk using the NetBSD host tools. The first boot runs tests and writes a file with a saved digest. A new QEMU process boots the same disk, checks the digest, and shuts down. The host checks the serial transcript, including CPU count, the on-disk kernel digest, the expected phase, and ACPI poweroff.
+
+**Use the image only in an isolated test VM.** The console has a passwordless root account for automation. The VM uses QEMU TCG and restricted user networking without port forwarding. The test covers a DHCP lease and an on-link route over emulated Ethernet, plus local ICMP and TCP. It cannot establish Internet connectivity or physical Wi-Fi support. The disk is disposable and has no swap partition.
+
+## Bring-up notes
+
+The release control reached multiuser login on a raw disk. The first test mistakenly required a default route even though restricted QEMU DHCP supplied a lease without that route. The harness now checks the selected interface for an on-link address. A nonzero script exit or absent completion marker is a failure.
