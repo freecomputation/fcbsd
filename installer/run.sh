@@ -11,9 +11,7 @@ import shutil, sys
 with open(sys.argv[1], "rb") as src, open(sys.argv[2], "xb") as dst:
     shutil.copyfileobj(src, dst, 1024 * 1024)
 PY
-set --
-if [ -n "${FCBSD_DISPLAY:-}" ]; then set -- -display "$FCBSD_DISPLAY"; fi
 exec qemu-system-x86_64 -machine pc,vmport=off -accel tcg -m 1024 \
-    -nic none -monitor none -serial stdio -vga std "$@" \
+    -nic none -monitor none -serial stdio -display none \
     -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
     -drive "file=$target,format=raw,if=ide,index=0"

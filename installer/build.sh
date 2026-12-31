@@ -9,8 +9,6 @@ export PATH="$work/tools/bin:$PATH" MACHINE=amd64 MACHINE_ARCH=x86_64
 mkdir -m 700 "$3"
 cd "$3"
 cp -R "$base/root" .
-python3 "$repo/splash/build.py" "$work" loader
-cp loader/boot root/boot
 cp "$base/spec" spec
 sed 's/^label:.*/label: fcbsd/' "$base/label" >label
 cp root/etc/rc.local root/etc/rc.before-live

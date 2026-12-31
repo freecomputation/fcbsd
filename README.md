@@ -8,7 +8,7 @@ FCBSD is an independent project to build a NetBSD-derived desktop system for amd
 
 ## FCBSD boot
 
-The [animated BIOS splash](splash/README.md) tracks kernel reads in the live VM loader. It has no skip key or fixed play time. NetBSD diagnostics remain on the serial console.
+The VM uses the standard NetBSD BIOS loader. Boot messages, the installer and login appear in the terminal that starts QEMU.
 
 ## First milestone
 

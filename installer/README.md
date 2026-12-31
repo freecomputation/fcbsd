@@ -1,10 +1,10 @@
 # FCBSD live VM installer
 
-This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the [BIOS splash](../splash/README.md). It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
+This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the standard NetBSD BIOS loader. It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
 
 ## Build and launch
 
-Follow the [baseline guide](../baseline/README.md) through the host tools build. Use an x86-64 Linux host with GCC supporting freestanding -m32 builds, Python 3.10+, Pillow 10+, GNU binutils and QEMU with SeaBIOS. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
+Follow the [baseline guide](../baseline/README.md) through the host tools build. Use an x86-64 Linux host with Python 3 and QEMU with SeaBIOS. Use fresh directory and file names. The example uses the official kernel. To use a local GENERIC build change the last argument of the first command to source.
 
 ```sh
 sh baseline/image.sh "$work" pristine control
@@ -12,7 +12,7 @@ sh installer/build.sh "$work" "$work/pristine" "$work/live"
 sh installer/run.sh "$work/live/live.img" "$work/my-fcbsd.img"
 ```
 
-The launcher creates a private copy before starting QEMU. It refuses existing targets. The splash is on VGA. Use the **terminal that started QEMU** for the installer and login. Set FCBSD_DISPLAY=none for serial-only operation.
+The launcher creates a private copy before starting QEMU. It refuses existing targets. Boot messages, the installer and login appear in the terminal that started QEMU. The default is a serial console with no graphical window.
 
 At the live prompt type a single command.
 
@@ -26,7 +26,7 @@ Custom names start with a lowercase letter, use lowercase ASCII letters, digits 
 After a successful shutdown, boot the installed copy directly.
 
 ```sh
-qemu-system-x86_64 -machine pc,vmport=off -m 1024 -nic none -serial stdio \
+qemu-system-x86_64 -machine pc,vmport=off -m 1024 -nic none -display none -serial stdio \
   -monitor none -drive file="$work/my-fcbsd.img",format=raw,if=ide \
   -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0
 ```
