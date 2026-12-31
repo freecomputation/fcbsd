@@ -41,3 +41,7 @@ The builder creates a raw, BIOS-bootable FFS disk using the NetBSD host tools. T
 ## Bring-up notes
 
 The release control reached multiuser login on a raw disk. The first test mistakenly required a default route even though restricted QEMU DHCP supplied a lease without that route. The harness now checks the selected interface for an on-link address. A nonzero script exit or absent completion marker is a failure.
+
+The control originally lacked ptyfs and reported eight unexpected pseudo-terminal failures. With ptyfs, kernfs and procfs mounted, the same system-call group reported 92 passes, 20 expected failures, one skip and zero unexpected failures. NetBSD marks known issues such as kern/59056 in the report. Expected failures and skips are separate from passes.
+
+Run the guests sequentially. On a heavily loaded host a 30-second DHCP timeout was too short during a two-CPU boot. The current harness allows 120 seconds and uses single-threaded TCG for predictable scheduling. This exercises multiple guest CPUs without exercising true parallel execution on different host threads.

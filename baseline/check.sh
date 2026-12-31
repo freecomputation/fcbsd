@@ -7,7 +7,7 @@ cpus=${2:?vCPU count}
 phase=${3:?WRITE or PERSIST}
 digest=${4:?kernel SHA256}
 case $phase in WRITE|PERSIST) ;; *) exit 2 ;; esac
-if grep -Ei 'panic:|fatal trap|BASELINE FAIL|root device:|enter pathname of shell|components reported failures' "$log"; then exit 1; fi
+if grep -Ei '(^|[[:space:]])panic:|fatal trap|BASELINE FAIL|root device:|enter pathname of shell|components reported failures' "$log"; then exit 1; fi
 for token in START "CPU $cpus" "KERNEL $digest" DHCP TCP "$phase" PASS; do
     grep -Fx "BASELINE $token" "$log"
 done

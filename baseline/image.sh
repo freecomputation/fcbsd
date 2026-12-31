@@ -9,6 +9,7 @@ sha512sum -c "$here/SHA512.bin"
 mkdir "${2:?new VM directory under build directory}"
 cd "$2"
 mkdir root
+mkdir root/proc root/kern
 for set in base etc tests; do
     tar --no-same-owner --no-same-permissions -xf "$work/$set.tar.xz" -C root
 done
@@ -21,6 +22,9 @@ esac
 cp root/usr/mdec/boot root/boot
 echo 'timeout=1' >root/boot.cfg
 echo '/dev/wd0a / ffs rw 1 1' >root/etc/fstab
+echo "ptyfs /dev/pts ptyfs rw 0 0" >>root/etc/fstab
+echo "kernfs /kern kernfs rw 0 0" >>root/etc/fstab
+echo "procfs /proc procfs rw 0 0" >>root/etc/fstab
 cat >>root/etc/rc.conf <<'RC'
 rc_configured=YES
 hostname=baseline.test
@@ -34,6 +38,7 @@ RC
 cp "$here/guest.sh" root/etc/guest.sh
 cat root/etc/mtree/set.base root/etc/mtree/set.etc root/etc/mtree/set.tests |
     sed -E 's/ (size|sha256)=[^ ]+//g' >spec
+for dir in proc kern; do echo "./$dir type=dir uname=root gname=wheel mode=0755" >>spec; done
 sh root/dev/MAKEDEV -s all >dev.spec
 sed -n 's|^\./|./dev/|p' dev.spec >>spec
 for f in boot boot.cfg etc/fstab etc/guest.sh netbsd; do

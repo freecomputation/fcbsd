@@ -10,7 +10,7 @@ log="$phase-$cpus.log"
 test ! -e "$log"
 trap 'tail -35 "$log"' EXIT
 (
-    for i in $(seq 1 450); do
+    for i in $(seq 1 900); do
         if grep -q 'login: ' "$log" 2>/dev/null; then
             printf 'root\r'
             sleep 5
@@ -19,7 +19,7 @@ trap 'tail -35 "$log"' EXIT
         fi
         sleep 1
     done
-) | timeout -k 10 1200 qemu-system-x86_64 -machine pc,vmport=off -accel tcg -m 1024 -smp "$cpus" \
+) | timeout -k 10 2400 qemu-system-x86_64 -machine pc,vmport=off -accel tcg,thread=single -m 1024 -smp "$cpus" \
     -display none -monitor none -serial stdio -no-reboot \
     -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
     -netdev user,id=n,restrict=on -device e1000,netdev=n,romfile= \

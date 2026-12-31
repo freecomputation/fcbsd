@@ -12,14 +12,14 @@ echo "BASELINE KERNEL $(sha256 -q /netbsd)"
 mount | grep '^/dev/wd0a on / type ffs'
 test "$(id -u)" = 0
 ping -n -c 3 127.0.0.1
-dhcpcd -4 -w -t 30 wm0
+dhcpcd -4 -w -t 120 wm0
 ifconfig wm0 | grep 'inet 10\.0\.2\.'
 route -n get 10.0.2.2 | grep 'interface: wm0'
 echo "BASELINE DHCP"
 nc -l 127.0.0.1 18731 > /tmp/received </dev/null &
 listener=$!
-sleep 1
-echo baseline | nc -N -w 5 127.0.0.1 18731
+sleep 3
+echo baseline | nc -N -w 20 127.0.0.1 18731
 wait "$listener"
 grep -qx baseline /tmp/received
 echo "BASELINE TCP"
@@ -40,7 +40,7 @@ else
         echo "BASELINE ATF $*"
         shift
         atf-run "$@" >/var/tmp/atf.out || {
-            atf-report </var/tmp/atf.out | tail -30
+            atf-report </var/tmp/atf.out | grep -Ei 'Failed|Skipped|Summary|passed test|timed out'
             exit 1
         }
         atf-report </var/tmp/atf.out | tail -8
