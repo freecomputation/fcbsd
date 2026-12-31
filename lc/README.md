@@ -1,5 +1,7 @@
 # lc — Linux Communicator
 
+Project repository — [freecomputation/lc](https://github.com/freecomputation/lc)
+
 **Status** — proposed interface. The current installer does not include lc or a Linux guest.
 
 Linux Communicator (lc) is a command-line bridge for running Linux applications from BSD systems. The first targets are FCBSD and NetBSD-CS. The BSD host manages the terminal and shell pipelines. A Linux guest runs the application with its own kernel and libraries.
