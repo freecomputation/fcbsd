@@ -1,0 +1,176 @@
+[   1.0000000] NetBSD 11.1 (GENERIC) #0: Mon Nov  2 16:34:32 UTC 2026
+[   1.0000000] 	mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/amd64/compile/GENERIC
+[   1.0000000] total memory = 1023 MB
+[   1.0000000] avail memory = 962 MB
+[   1.0000040] mainbus0 (root)
+[   1.0000040] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[   1.0000040] ACPI: RSDT 0x000000003FFE2396 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: FACP 0x000000003FFE2242 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: DSDT 0x000000003FFE0040 002202 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: FACS 0x000000003FFE0000 000040
+[   1.0000040] ACPI: APIC 0x000000003FFE22B6 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: HPET 0x000000003FFE2336 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: WAET 0x000000003FFE236E 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[   1.0000040] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[   1.0000040] ioapic0 at mainbus0 apid 0
+[   1.0000040] cpu0 at mainbus0 apid 0
+[   1.0000040] cpu0: QEMU Virtual CPU version 2.5+, id 0x60fb1
+[   1.0000040] cpu0: node 0, package 0, core 0, smt 0
+[   1.0000040] cpu1 at mainbus0 apid 1
+[   1.0000040] cpu1: QEMU Virtual CPU version 2.5+, id 0x60fb1
+[   1.0000040] cpu1: node 0, package 1, core 0, smt 0
+[   1.0000040] acpi0 at mainbus0: Intel ACPICA 20241212
+[   1.0000040] acpi0: fixed power button present
+[   1.0413933] hpet0 at acpi0: high precision event timer (mem 0xfed00000-0xfed00400)
+[   1.0496614] qemufwcfg0 at acpi0 (FWCF, QEMU0002): io 0x510-0x51b
+[   1.0496614] pckbc1 at acpi0 (KBD, PNP0303) (kbd port): io 0x60,0x64 irq 1
+[   1.0496614] pckbc2 at acpi0 (MOU, PNP0F13) (aux port): irq 12
+[   1.0496614] fdc0 at acpi0 (FDC0, PNP0700): io 0x3f2-0x3f5,0x3f7 irq 6 drq 2
+[   1.0496614] lpt0 at acpi0 (LPT1, PNP0400-1): io 0x378-0x37f irq 7
+[   1.0496614] com0 at acpi0 (COM1, PNP0501-1): io 0x3f8-0x3ff irq 4
+[   1.0496614] com0: ns16550a, 16-byte FIFO
+[   1.0496614] com0: console
+[   1.0496614] ACPI: Enabled 2 GPEs in block 00 to 0F
+[   1.0496614] pckbd0 at pckbc1 (kbd slot)
+[   1.0496614] pckbc1: using irq 1 for kbd slot
+[   1.0496614] wskbd0 at pckbd0 mux 1
+[   1.0496614] pms0 at pckbc1 (aux slot)
+[   1.0496614] pckbc1: using irq 12 for aux slot
+[   1.0496614] wsmouse0 at pms0 mux 0
+[   1.0496614] pci0 at mainbus0 bus 0: configuration mode 1
+[   1.0496614] pchb0 at pci0 dev 0 function 0: Intel 82441FX (PMC) PCI and Memory Controller (rev. 0x02)
+[   1.0496614] pcib0 at pci0 dev 1 function 0: Intel 82371SB (PIIX3) PCI-ISA Bridge (rev. 0x00)
+[   1.0496614] piixide0 at pci0 dev 1 function 1: Intel 82371SB IDE Interface (PIIX3) (rev. 0x00)
+[   1.0496614] piixide0: primary channel interrupting at ioapic0 pin 14
+[   1.0496614] atabus0 at piixide0 channel 0
+[   1.0496614] piixide0: secondary channel interrupting at ioapic0 pin 15
+[   1.0496614] atabus1 at piixide0 channel 1
+[   1.0496614] piixpm0 at pci0 dev 1 function 3: Intel 82371AB (PIIX4) Power Management Controller (rev. 0x03)
+[   1.0496614] piixpm0: 24-bit timer
+[   1.0496614] piixpm0: interrupting at ioapic0 pin 9
+[   1.0496614] iic0 at piixpm0 port 0: I2C bus
+[   1.0496614] vga0 at pci0 dev 2 function 0: vendor 1234 product 1111 (rev. 0x02)
+[   1.0496614] wsdisplay0 at vga0 kbdmux 1
+[   1.0496614] drm at vga0 not configured
+[   1.0496614] virtio0 at pci0 dev 3 function 0
+[   1.0496614] virtio0: entropy device (id 4, rev. 0x00)
+[   1.0496614] viornd0 at virtio0: features: 0x10000000<INDIRECT_DESC>
+[   1.0496614] virtio0: interrupting at ioapic0 pin 11
+[   1.0496614] wm0 at pci0 dev 4 function 0: Intel i82540EM 1000BASE-T Ethernet (rev. 0x03)
+[   1.0496614] wm0: interrupting at ioapic0 pin 11
+[   1.0496614] wm0: Ethernet address 52:54:00:12:34:56
+[   1.0496614] makphy0 at wm0 phy 1: Marvell 88E1011 Gigabit PHY, rev. 0
+[   1.0496614] makphy0: 10baseT, 10baseT-FDX, 100baseTX, 100baseTX-FDX, 1000baseT, 1000baseT-FDX, auto
+[   1.0496614] isa0 at pcib0
+[   1.0496614] attimer0 at isa0 port 0x40-0x43
+[   1.0496614] pcppi0 at isa0 port 0x61
+[   1.0496614] spkr0 at pcppi0: PC Speaker
+[   1.0496614] wsbell at spkr0 not configured
+[   1.0496614] midi0 at pcppi0: PC speaker
+[   1.0496614] sysbeep0 at pcppi0
+[   1.0496614] attimer0: attached to pcppi0
+[   1.0496614] acpicpu0 at cpu0: ACPI CPU
+[   1.0496614] acpicpu1 at cpu1: ACPI CPU
+[   1.0496614] entropy: ready
+[   1.6780985] fd0 at fdc0 drive 0: 1.44MB, 80 cyl, 2 head, 18 sec
+[   5.8057050] wd0 at atabus0 drive 0
+[   5.8178857] wd0: <QEMU HARDDISK>
+[   5.8178857] wd0: 769 MB, 4605 cyl, 9 head, 38 sec, 512 bytes/sect x 1574912 sectors
+[   6.0164837] atapibus0 at atabus1: 2 targets
+[   6.0947849] cd0 at atapibus0 drive 0: <QEMU DVD-ROM, QM00003, 2.5+> cdrom removable
+[   6.2171014] swwdog0: software watchdog initialized
+[   6.3843437] boot device: wd0
+[   6.3843437] root on wd0a dumps on wd0b
+[   6.4363426] root file system type: ffs
+[   6.4563198] kern.module.path=/stand/amd64/11.1/modules
+Thu Dec 31 15:33:47 UTC 2026
+Starting root file system check:
+/dev/rwd0a: file system is clean; not checking
+Setting sysctl variables:
+ddb.onpanic: 1 -> 0
+Starting file system checks:
+Loaded entropy from /var/db/entropy-file.
+Waiting for entropy...done
+Setting tty flags.
+Starting network.
+Hostname: baseline.test
+IPv6 mode: host
+Configuring network interfaces:.
+Adding interface aliases:.
+Waiting for duplicate address detection to finish...
+Building databases: dev, utmp, utmpx.
+Starting syslogd.
+Mounting all file systems...
+Clearing temporary files.
+Checking quotas: done.
+Starting virecover.
+Starting local daemons:.
+Updating motd.
+Starting powerd.
+Starting cron.
+Thu Dec 31 15:34:10 UTC 2026
+
+NetBSD/amd64 (baseline.test) (constty)
+
+login: root
+sh /etc/guest.sh
+Dec 31 15:34:16 baseline login: ROOT LOGIN (root) on tty constty
+Last login: Thu Dec 31 15:16:47 2026 on constty
+Copyright (c) 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003,
+    2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013,
+    2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+    2024, 2025, 2026
+    The NetBSD Foundation, Inc.  All rights reserved.
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+    The Regents of the University of California.  All rights reserved.
+
+NetBSD 11.1 (GENERIC) #0: Mon Nov  2 16:34:32 UTC 2026
+
+Welcome to NetBSD!
+
+We recommend that you create a non-root account and use su(1) for root access.
+baseline# sh /etc/guest.sh
+BASELINE START
+NetBSD baseline.test 11.1 NetBSD 11.1 (GENERIC) #0: Mon Nov  2 16:34:32 UTC 2026  mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/amd64/compile/GENERIC amd64
+BASELINE CPU 2
+BASELINE KERNEL dab2ca37f505ecb3a4834a7eeab3f7c98c0c02021fdd92193bc8c99d4b370a0e
+/dev/wd0a on / type ffs (local)
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: icmp_seq=0 ttl=255 time=54.377320 ms
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=255 time=37.244020 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=255 time=141.234390 ms
+
+----127.0.0.1 PING Statistics----
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 37.244020/77.618577/141.234390/55.754966 ms
+dhcpcd-10.2.3 starting
+DUID 00:01:00:01:32:c9:2e:84:52:54:00:12:34:56
+wm0: waiting for carrier
+wm0: carrier acquired
+wm0: IAID 00:12:34:56
+wm0: carrier lost - roaming
+wm0: carrier acquired
+wm0: IAID 00:12:34:56
+wm0: rebinding lease of 10.0.2.15
+wm0: leased 10.0.2.15 for 86400 seconds
+	inet 10.0.2.15/24 broadcast 10.0.2.255 flags 0
+  interface: wm0
+BASELINE DHCP
+BASELINE TCP
+BASELINE PERSIST
+BASELINE PASS
+Dec 31 15:34:45 baseline poweroff: powered off by root
+Dec 31 15:34:45 baseline syslogd[308]: Exiting on signal 15
+[  72.3365355] syncing disks... done
+[  75.7302911] cd0: detached
+[  75.7382630] sysbeep0: detached
+[  75.7382630] midi0: detached
+[  75.7498614] atapibus0: detached
+[  75.7640015] iic0: detached
+[  75.7782890] atabus1: detached
+[  75.8199045] makphy0: detached
+[  75.9803055] wm0: detached
+[  75.9803055] pchb0: detached
+[  76.2689128] wd0: detached
+[  76.2689128] atabus0: detached
+[  76.2798556] acpi0: entering state S5

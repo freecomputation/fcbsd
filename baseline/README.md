@@ -19,7 +19,7 @@ The pin is the [11.1 release source](https://cdn.netbsd.org/pub/NetBSD/NetBSD-11
 
 ## Validation status
 
-The eight input archives matched their SHA-512 digests. VM results are pending.
+The eight input archives matched their SHA-512 digests. The [control results](results/README.md) include serial transcripts and the checks performed.
 
 ## Run the VM checks
 
@@ -44,4 +44,4 @@ The release control reached multiuser login on a raw disk. The first test mistak
 
 The control originally lacked ptyfs and reported eight unexpected pseudo-terminal failures. With ptyfs, kernfs and procfs mounted, the same system-call group reported 92 passes, 20 expected failures, one skip and zero unexpected failures. NetBSD marks known issues such as kern/59056 in the report. Expected failures and skips are separate from passes.
 
-Run the guests sequentially. On a heavily loaded host a 30-second DHCP timeout was too short during a two-CPU boot. The current harness allows 120 seconds and uses single-threaded TCG for predictable scheduling. This exercises multiple guest CPUs without exercising true parallel execution on different host threads.
+Run the guests sequentially. On a heavily loaded host a 30-second DHCP timeout was too short during a two-CPU boot. The current harness allows 120 seconds and uses single-threaded TCG with one CPU and multithreaded TCG for SMP.
