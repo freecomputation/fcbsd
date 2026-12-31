@@ -1,6 +1,6 @@
 # NetBSD 11.1 amd64 baseline
 
-The control uses the official GENERIC kernel. The candidate uses GENERIC built from the unmodified release source. Both use the same NetBSD release userland and tests. The only guest customizations are the boot, startup and test configuration. No FCBSD kernel patches or Wi-Fi drivers are included.
+The control uses the official GENERIC kernel. The candidate uses GENERIC built from the unmodified release source. Both use the same NetBSD release userland and tests. The only guest customizations are the boot, startup and test configuration. No fcbsd kernel patches or Wi-Fi drivers are included.
 
 ## Build on Linux
 

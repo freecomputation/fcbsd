@@ -1,8 +1,8 @@
-# FCBSD licensing policy
+# fcbsd licensing policy
 
 ## Original work
 
-The default license for original FCBSD code is the GNU Affero General Public License, version 3 only. The full text is in [LICENSE](LICENSE). Use the following identifier in new source files, with the appropriate comment syntax.
+The default license for original fcbsd code is the GNU Affero General Public License, version 3 only. The full text is in [LICENSE](LICENSE). Use the following identifier in new source files, with the appropriate comment syntax.
 
 ```
 SPDX-License-Identifier: AGPL-3.0-only

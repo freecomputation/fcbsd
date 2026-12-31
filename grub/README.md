@@ -1,6 +1,6 @@
-# FCBSD boot menu
+# fcbsd boot menu
 
-The target is a ThinkPad X200 with a Libreboot GRUB payload, local keyboard and display, and an internal SATA disk. A five-second text menu starts FCBSD automatically. Use the arrow keys and Enter to choose single-user recovery or verbose hardware diagnostics. There is no splash screen.
+The target is a ThinkPad X200 with a Libreboot GRUB payload, local keyboard and display, and an internal SATA disk. A five-second text menu starts fcbsd automatically. Use the arrow keys and Enter to choose single-user recovery or verbose hardware diagnostics. There is no splash screen.
 
 ## Boot paths
 
@@ -14,7 +14,7 @@ This is an internal-disk layout for VM tests, not a USB installer. The virtual C
 
 Before attempting a hardware test, identify the existing payload and check whether it can read the partition and load the BSD kernel. Its GRUB build needs the partition parser, ufs1 and bsd support. Availability and configuration discovery depend on the installed firmware. See the [Libreboot GRUB notes](https://libreboot.org/docs/linux/grub_cbfs.html). Do not change firmware for a VM test.
 
-For a matching disposable test disk, at the GRUB prompt inspect the disk list with `ls`. If the correct partition is (hd0,msdos1), inspect it with `ls (hd0,msdos1)/`. Only when both the kernel and the FCBSD configuration are present and this is the intended first SATA disk, select the root and read its menu.
+For a matching disposable test disk, at the GRUB prompt inspect the disk list with `ls`. If the correct partition is (hd0,msdos1), inspect it with `ls (hd0,msdos1)/`. Only when both the kernel and the fcbsd configuration are present and this is the intended first SATA disk, select the root and read its menu.
 
 ```
 set root=(hd0,msdos1)

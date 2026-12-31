@@ -1,8 +1,8 @@
-# FCBSD · Free Computation BSD
+# fcbsd · Free Computation BSD
 
 *Freedom through reciprocity.*
 
-FCBSD is a workstation operating system for amd64 computers. Our first hardware target is the **ThinkPad X200 running Libreboot**. Development and testing currently take place in virtual machines. Physical installation on the X200 remains unverified.
+fcbsd is a workstation operating system for amd64 computers. Our first hardware target is the **ThinkPad X200 running Libreboot**. Development and testing currently take place in virtual machines. Physical installation on the X200 remains unverified.
 
 ## Getting started
 
@@ -14,10 +14,10 @@ At the live prompt, type `install` for the disk label and hostname `fcbsd` and t
 
 We maintain a separate [reference build](baseline/README.md) to compare changes against the upstream system. The NetBSD 11.1 amd64 kernel built from source matched the release kernel’s [test totals](baseline/results/README.md) across 153 cases and booted with 1, 2 and 4 virtual CPUs. The next steps are to test the X200 display, keyboard, storage and networking, then package the desktop and development tools.
 
-The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish FCBSD support.
+The [USB Wi-Fi driver](https://github.com/freecomputation/mt7921u) for the NETGEAR A8000 is a separate experiment. Its hardware results do not establish fcbsd support.
 
 [Linux Communicator (lc)](https://github.com/freecomputation/lc) runs cat, echo, grep, uname and wc through a Linux guest. You can [include the client](lc/README.md) when building the VM image.
 
 ## Licensing
 
-Original FCBSD code uses [GNU AGPLv3 only](LICENSE). All imported components retain their own licenses and notices. See the [licensing policy](LICENSING.md) for attribution and redistribution requirements.
+Original fcbsd code uses [GNU AGPLv3 only](LICENSE). All imported components retain their own licenses and notices. See the [licensing policy](LICENSING.md) for attribution and redistribution requirements.

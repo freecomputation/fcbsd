@@ -27,9 +27,9 @@ Expect the command list, Linux, 2 and a.b. To check the full connection, run `sh
 
 ## Installed image test
 
-We built the optional image, booted it through the FCBSD GRUB menu on a QEMU Core 2 Duo CPU model and entered `install`. The VM powered off after creating the fcbsd disk label, hostname and freecomputation account. On cold boot, the installer hook was gone. The ordinary user resolved `lc` to /usr/local/bin/lc and its SHA-256 matched the checkout. The test media supplied a temporary SSH identity and the smoke script only after installation. No replacement client was copied to the guest.
+We built the optional image, booted it through the fcbsd GRUB menu on a QEMU Core 2 Duo CPU model and entered `install`. The VM powered off after creating the fcbsd disk label, hostname and freecomputation account. On cold boot, the installer hook was gone. The ordinary user resolved `lc` to /usr/local/bin/lc and its SHA-256 matched the checkout. The test media supplied a temporary SSH identity and the smoke script only after installation. No replacement client was copied to the guest.
 
-A second QEMU VM ran the [Linux helper with fixed-string grep](https://github.com/freecomputation/lc/commit/31b5ebf9edc68a49297d05c464de65dbad9ceba6). We connected the two virtual network adapters through a private socket pair, with no host port or external route. The FCBSD side used wm0 at 192.0.2.1/30 and Linux used eth0 at 192.0.2.2/30. The Linux SSH server forced the helper to run as an unprivileged user.
+A second QEMU VM ran the [Linux helper with fixed-string grep](https://github.com/freecomputation/lc/commit/31b5ebf9edc68a49297d05c464de65dbad9ceba6). We connected the two virtual network adapters through a private socket pair, with no host port or external route. The fcbsd side used wm0 at 192.0.2.1/30 and Linux used eth0 at 192.0.2.2/30. The Linux SSH server forced the helper to run as an unprivileged user.
 
 The installed client passed the Linux identity check, line counting, a byte-for-byte 1 MiB round trip, literal arguments, separate diagnostics and exit status, and fixed-string filters. A pattern starting with a dash worked. No match returned status 1 with empty output and diagnostics.
 

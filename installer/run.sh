@@ -6,7 +6,7 @@ umask 077
 test -f "${1:?live.img}"
 target=${2:?new disk image}
 iso=$(dirname "$1")/vm-grub/grub.iso
-test -f "$iso" || { echo "Missing FCBSD GRUB test CD" >&2; exit 1; }
+test -f "$iso" || { echo "Missing fcbsd GRUB test CD" >&2; exit 1; }
 case "$target" in *,*) echo 'Avoid commas in disk paths.' >&2; exit 2 ;; esac
 python3 - "$1" "$target" <<'PY'
 import shutil, sys

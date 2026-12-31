@@ -21,9 +21,9 @@ echo "./grub type=dir uname=root gname=wheel mode=0755" >>spec
 echo "./grub/grub.cfg type=file uname=root gname=wheel mode=0644" >>spec
 sed 's/^label:.*/label: fcbsd/' "$base/label" >label
 # Keep kernel diagnostics and upstream notices intact.
-sed 's|%s/%m|FCBSD/%m|' root/etc/gettytab >gettytab
+sed 's|%s/%m|fcbsd/%m|' root/etc/gettytab >gettytab
 cat gettytab >root/etc/gettytab
-printf 'Welcome to FCBSD.\n' >root/etc/motd
+printf 'Welcome to fcbsd.\n' >root/etc/motd
 printf '\nupdate_motd=NO\nhostname=fcbsd\n' >>root/etc/rc.conf
 cp root/etc/rc.local root/etc/rc.before-live
 echo 'sh /etc/fcbsd-live.sh </dev/console >/dev/console 2>&1' >>root/etc/rc.local

@@ -7,7 +7,7 @@ umask 077
 trap 'echo "Installation aborted. Discard this VM disk."; poweroff' EXIT
 medium=fcbsd
 user=freecomputation
-printf '\nFCBSD live VM. Type install or install --custom.\nfcbsd> '
+printf '\nfcbsd live VM. Type install or install --custom.\nfcbsd> '
 IFS= read -r command
 case "$command" in
 install) ;;
@@ -60,6 +60,6 @@ sync
 echo "Installed $medium. Record these unique local passwords before closing."
 echo "$user $secret"
 echo "root $admin"
-echo 'FCBSD INSTALL OK'
+echo 'fcbsd INSTALL OK'
 trap - EXIT
 poweroff

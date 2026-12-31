@@ -53,7 +53,7 @@ class Console:
 def verify(image, disk, custom, lc):
     host, user = (b'labbsd', b'tester') if custom else (b'fcbsd', b'freecomputation')
     with console(['sh', HERE / 'run.sh', image, disk]) as vm:
-        vm.expect(b'FCBSD amd64 - loading the kernel')
+        vm.expect(b'fcbsd amd64 - loading the kernel')
         vm.expect(b'fcbsd> ')
         print('PASS GRUB and live prompt', flush=True)
         if custom:
@@ -64,7 +64,7 @@ def verify(image, disk, custom, lc):
             vm.send(user)
         else:
             vm.send(b'install')
-        report = vm.expect(b'FCBSD INSTALL OK')
+        report = vm.expect(b'fcbsd INSTALL OK')
         if b'label: ' + host + b'\r' not in report:
             raise RuntimeError('wrong disk label')
         match = re.search(b'\n' + user + rb' ([0-9a-f]{24})\r', report)
@@ -83,7 +83,7 @@ def verify(image, disk, custom, lc):
                   '-object', 'rng-random,filename=/dev/urandom,id=rng0',
                   '-device', 'virtio-rng-pci,rng=rng0', '-snapshot',
                   '-drive', f'file={disk},format=raw,if=ide,index=0']) as vm:
-        vm.expect(b'FCBSD/amd64 (' + host + b')')
+        vm.expect(b'fcbsd/amd64 (' + host + b')')
         vm.expect(b'login: ')
         vm.send(user)
         vm.expect(b'Password:')

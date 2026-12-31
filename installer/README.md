@@ -1,6 +1,6 @@
-# FCBSD live VM installer
+# fcbsd live VM installer
 
-This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the [FCBSD GRUB menu](../grub/README.md). It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
+This prototype installs into a **new private VM image**. It uses the NetBSD 11.1 amd64 baseline and the [fcbsd GRUB menu](../grub/README.md). It has no physical-disk selection or USB installer. Do not deploy these development images or run them on a network. The unconfigured template inherits a passwordless root account from the test baseline.
 
 ## Build and launch
 
@@ -57,7 +57,7 @@ The offline checks cover the disk label, hostname, user, removal of the live ins
 
 ## Manual smoke tests
 
-1. Start with a new target using the commands above. Enter `install` with no arguments. Check for `label: fcbsd`, an ID line for freecomputation in wheel, `FCBSD INSTALL OK` and ACPI S5 shutdown.
+1. Start with a new target using the commands above. Enter `install` with no arguments. Check for `label: fcbsd`, an ID line for freecomputation in wheel, `fcbsd INSTALL OK` and ACPI S5 shutdown.
 2. Boot that disk directly without the template. Expect the login prompt instead of the setup prompt. Log in with the newly issued user password and run the checks below. The hostname should be fcbsd, and the SHA-256 must equal the repository copy.
 3. Repeat with a second target. Enter `install --custom`, then `labbsd` and `tester`. Check the selected label, account and shutdown. Reusing either existing target with run.sh must fail before QEMU starts.
 
