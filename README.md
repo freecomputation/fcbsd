@@ -4,7 +4,7 @@
 
 FCBSD is an independent project to build a NetBSD-derived desktop system for amd64. The first goal is a reproducible installation that boots into Window Maker, connects to Wi-Fi after a reboot, and includes the tools to rebuild the system.
 
-**Status — planning.** This repository contains project documentation and licensing terms. There is no FCBSD installer, kernel, or release image yet.
+**Status — baseline development.** The [build and test guide](baseline/README.md) tracks the unmodified NetBSD 11.1/amd64 baseline. There is no FCBSD installer or release image yet.
 
 ## First milestone
 
