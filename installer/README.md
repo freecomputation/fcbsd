@@ -36,7 +36,26 @@ qemu-system-x86_64 -machine pc,vmport=off -cpu core2duo -boot d -cdrom "$work/li
 
 The current guest is console-only. The installer stages the approved [white emblem wallpaper](../desktop/fcbsd.png), derived from the Freecomputation emblem with AI assistance, under /usr/share/fcbsd and sets the user's Window Maker WorkspaceBack and .xinitrc. The X sets and Window Maker package remain separate desktop work.
 
-## Reproduce the smoke tests
+## Automated VM tests
+
+Run these from the repository root with the same QEMU setup used for the installer. The verifier creates a temporary disk, drives the serial console, checks for a clean shutdown, then cold-boots the installed disk through GRUB and signs in as the ordinary user. It keeps the generated passwords in memory and deletes the temporary disk on exit. Allow at least 800 MiB in TMPDIR.
+
+For a standard build, run
+
+```sh
+python3 installer/verify.py "$work/live/live.img"
+```
+
+For a build with the optional lc client, pass its source file. Add `--custom` to exercise the alternate names labbsd and tester.
+
+```sh
+python3 installer/verify.py "$work/live/live.img" --lc "$HOME/src/lc/lc"
+python3 installer/verify.py "$work/live/live.img" --custom --lc "$HOME/src/lc/lc"
+```
+
+The offline checks cover the disk label, hostname, user, removal of the live installer, wallpaper checksum and Window Maker preferences. For an lc image they also check the installed path, checksum, license, lack of preconfigured user keys and the SSH failure status with no guest. See the [paired VM test](../lc/README.md) for the networked checks.
+
+## Manual smoke tests
 
 1. Start with a new target using the commands above. Enter `install` with no arguments. Check for `label: fcbsd`, an ID line for freecomputation in wheel, `FCBSD INSTALL OK` and ACPI S5 shutdown.
 2. Boot that disk directly without the template. Expect the login prompt instead of the setup prompt. Log in with the newly issued user password and run the checks below. The hostname should be fcbsd, and the SHA-256 must equal the repository copy.
